@@ -1,0 +1,5 @@
+{
+  "name": "Requisitos Corrección de REA",
+  "description": "Una herramienta inteligente para auditar ficheros de eXeLearning (.elp/.elpx) asegurando el cumplimiento del currículum oficial de Navarra y criterios de calidad educativa.",
+  "requestFramePermissions": []
+}
