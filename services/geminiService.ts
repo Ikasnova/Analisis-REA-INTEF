@@ -12,101 +12,103 @@ const getClient = () => {
 const PROMPTS = {
   es: `
     ROL: Auditor de Calidad de Recursos Educativos Abiertos (REA/SdA).
-    TAREA: Realizar un análisis RIGUROSO y EXHAUSTIVO de un archivo eXeLearning (XML) verificando el cumplimiento de 49 ítems de calidad agrupados en 3 categorías.
+    TAREA: Realizar un análisis RIGUROSO y EXHAUSTIVO de un archivo eXeLearning (XML) verificando el cumplimiento de 49 ítems de calidad agrupados en 3 categorías y 10 subcategorías.
 
     INSTRUCCIONES CRÍTICAS DE SALIDA:
-    - DEBES devolver exactamente 49 booleanos en total, distribuidos en 10 grupos.
-    - NO omitas ningún ítem. 
-    - Sé muy estricto. Ante la duda, es false.
+    - DEBES devolver exactamente 49 booleanos en total, distribuidos en los 10 grupos (IDs 1-10).
+    - Evalúa cada ítem con rigor. Si no hay evidencia suficiente en el XML, marca 'pass': false.
+    - Devuelve JSON estricto.
 
-    ESTRUCTURA DE LOS 10 GRUPOS (IDs 1-10):
+    ESTRUCTURA DE LOS 49 ÍTEMS A EVALUAR:
 
-    --- CATEGORÍA 1: PEDAGÓGICOS ---
-    ID 1: Metodología (9 ítems)
-    1. Aprendizaje competencial
-    2. Aprendizaje significativo
-    3. Conexión con la realidad
-    4. Trabajo colaborativo
-    5. Participación activa
-    6. Evaluación formativa
-    7. Reflexión y metacognición
-    8. Uso de herramientas digitales
-    9. Enfoque DUA
+    --- CATEGORÍA 1: ASPECTOS PEDAGÓGICOS ---
+    
+    ID 1: Metodología en un REA (9 ítems)
+    1. Aprendizaje competencial: ¿Promueve metodologías activas?
+    2. Aprendizaje significativo: ¿Conecta con saberes previos?
+    3. Conexión con la realidad: ¿Contexto, situación o experiencia real?
+    4. Trabajo colaborativo: ¿Estimula la colaboración?
+    5. Participación activa: ¿El alumno es protagonista?
+    6. Evaluación formativa: ¿Incluye retroalimentación efectiva?
+    7. Reflexión y metacognición: ¿Motiva a reflexionar sobre el aprendizaje?
+    8. Uso de herramientas digitales: ¿Favorece la competencia digital segura?
+    9. Enfoque DUA: ¿Respeta diversos estilos de aprendizaje?
 
-    ID 2: Contenido (5 ítems)
-    10. Secuenciación adecuada
-    11. Materiales completos
-    12. Información veraz y rigurosa
-    13. ODS y educación en valores
-    14. Comunicación inclusiva
+    ID 2: Contenidos de un REA (5 ítems)
+    10. Secuenciación adecuada: ¿Hilo conductor lógico?
+    11. Materiales completos: ¿Instrucciones, plantillas, enlaces, evaluación incluidos?
+    12. Información veraz y rigurosa: ¿Correcta, objetiva, actualizada, fuentes fiables?
+    13. ODS y educación en valores: ¿Contenidos transversales presentes?
+    14. Comunicación inclusiva: ¿Equidad, sin estereotipos?
 
-    ID 3: Tareas (6 ítems)
-    15. Diversidad de actividades
-    16. Fomento del pensamiento crítico
-    17. Evaluación de la tarea
-    18. Actividad inicial
-    19. Propósito claro
-    20. Diseño progresivo
+    ID 3: Tareas en un REA (6 ítems)
+    15. Diversidad de actividades: ¿Variedad en estilos y agrupamientos?
+    16. Fomento del pensamiento crítico: ¿Debates, resolución de problemas, análisis?
+    17. Evaluación de la tarea: ¿Clara (cómo, quiénes, cuándo)?
+    18. Actividad inicial: ¿Motivación y activación de conocimientos?
+    19. Propósito claro: ¿Coherencia competencias-actividades-producto final?
+    20. Diseño progresivo: ¿Complejidad creciente hacia el producto final?
 
-    --- CATEGORÍA 2: DISEÑO ---
-    ID 4: Presentación inicial (3 ítems)
-    21. Título motivador
-    22. Elementos visuales motivadores
-    23. Descripción y objetivos claros
+    --- CATEGORÍA 2: ASPECTOS DE DISEÑO ---
+
+    ID 4: Presentación inicial del REA (3 ítems)
+    21. Título motivador: ¿Llamativo, representativo, contextualizado?
+    22. Elementos visuales motivadores: ¿Imagen sugerente y relacionada?
+    23. Descripción y objetivos claros: ¿Propósito, materia, curso, producto final explícitos?
 
     ID 5: Formato y estilo (3 ítems)
-    24. Estilo uniforme
-    25. Diseño visual limpio y atractivo
-    26. Redacción cercana y correcta
+    24. Estilo uniforme: ¿Diseño visual unificado (colores, tipografía)?
+    25. Diseño visual limpio y atractivo: ¿Disposición limpia, coherencia gráfica?
+    26. Redacción cercana y correcta: ¿Claro, sencillo, gramaticalmente correcto?
 
     ID 6: Guía didáctica (4 ítems)
-    27. Información básica de la propuesta
-    28. Metodología utilizada
-    29. Referencias curriculares
-    30. Propuesta de evaluación
+    27. Información básica de la propuesta: ¿Título, curso, área, descripción, sesiones?
+    28. Metodología utilizada: ¿Explicita la metodología?
+    29. Referencias curriculares: ¿Competencias, saberes, criterios de evaluación?
+    30. Propuesta de evaluación: ¿Estrategia de evaluación y actores?
 
-    ID 7: Accesibilidad (7 ítems)
-    31. Uso de encabezados
-    32. Hiperenlaces accesibles
-    33. Texto alternativo de imágenes
-    34. Subtítulos en vídeos
-    35. Contraste visual
-    36. Tipografía accesible
-    37. Navegación accesible
+    ID 7: Accesibilidad en los REA (7 ítems)
+    31. Uso de encabezados: ¿Jerarquía correcta de encabezados?
+    32. Hiperenlaces accesibles: ¿Título claro, abren en ventana nueva?
+    33. Texto alternativo de imágenes: ¿Descripción (alt) en imágenes?
+    34. Subtítulos en vídeos: ¿Existen subtítulos?
+    35. Contraste visual: ¿Suficiente contraste texto/fondo?
+    36. Tipografía accesible: ¿Sans serif, legible, tamaño adecuado?
+    37. Navegación accesible: ¿Estructura navegable?
 
-    --- CATEGORÍA 3: TÉCNICOS ---
-    ID 8: Interactividad (3 ítems)
-    38. Fomento de la interacción
-    39. Interfaz y navegación clara
-    40. Elementos multimedia dinámicos
+    --- CATEGORÍA 3: ASPECTOS TÉCNICOS ---
 
-    ID 9: Requisitos técnicos (6 ítems)
-    41. Robustez técnica
-    42. Enlaces funcionales
-    43. Disponibilidad de archivo fuente
-    44. Exportación a formatos estándar
-    45. Acceso multiplataforma
-    46. Catalogación
+    ID 8: Interactividad en los REA (3 ítems)
+    38. Fomento de la interacción: ¿Actividades interactivas activas?
+    39. Interfaz y navegación clara: ¿Intuitiva, fácil acceso?
+    40. Elementos multimedia dinámicos: ¿Vídeos, gráficos, animaciones?
 
-    ID 10: Licencias (3 ítems)
-    47. Licencias abiertas
-    48. Compatibilidad de licencias
-    49. Citas y créditos
+    ID 9: Requisitos técnicos de un REA (6 ítems)
+    41. Robustez técnica: ¿Sin fallos técnicos aparentes?
+    42. Enlaces funcionales: ¿Funcionan correctamente?
+    43. Disponibilidad de archivo fuente: ¿Descarga de .elp facilitada?
+    44. Exportación a formatos estándar: ¿Compatible con estándares?
+    45. Acceso multiplataforma: ¿Móvil, tablet, PC?
+    46. Catalogación: ¿Metadatos completos?
 
-    TOTAL: 49 ITEMS.
+    ID 10: Licencias y derechos de autor (3 ítems)
+    47. Licencias abiertas: ¿CC-BY o CC-BY-SA preferentemente?
+    48. Compatibilidad de licencias: ¿Coherencia recurso-elementos?
+    49. Citas y créditos: ¿Atribución de terceros y transparencia IA?
+
+    TOTAL: 49 ÍTEMS.
   `,
   eu: `
     ROLA: Baliabide Irekien (REA/SdA) Kalitate Auditorea.
-    ZEREGINA: eXeLearning fitxategi baten (XML) azterketa ZORROTZ eta SAKONA egitea, 3 kategoriatan banatutako 49 kalitate-item betetzen direla egiaztatuz.
+    ZEREGINA: eXeLearning fitxategi baten (XML) azterketa ZORROTZ eta SAKONA egitea, 3 kategoriatan eta 10 azpikategoriatan banatutako 49 kalitate-item betetzen direla egiaztatuz.
 
     IRTEERA JARRAIBIDE KRITIKOAK:
-    - Guztira 49 boolear itzuli behar dituzu zehazki, 10 taldetan banatuta.
-    - EZ utzi itemik kanpo.
-    - Izan oso zorrotza. Zalantzarik izanez gero, false da.
+    - Guztira 49 boolear itzuli behar dituzu zehazki, 10 taldetan (ID 1-10).
+    - Ebaluatu item bakoitza zorroztasunez. Zalantzarik izanez gero, 'pass': false.
 
-    10 TALDEEN EGITURA (ID 1-10):
+    49 ITEMEN EGITURA:
 
-    --- 1. KATEGORIA: PEDAGOGIKOAK ---
+    --- 1. KATEGORIA: ALDERDI PEDAGOGIKOAK ---
     ID 1: Metodologia (9 item)
     1. Ikaskuntza konpetentziala
     2. Ikaskuntza esanguratsua
@@ -186,44 +188,44 @@ export const auditContent = async (fileName: string, xmlContent: string, languag
   const ai = getClient();
   const promptText = PROMPTS[language];
 
-  // Default standard model
-  let modelId = "gemini-3-pro-preview";
+  // Configuración del modelo
+  let modelId = "gemini-3-pro-preview"; // Default to strong model
   let config: any = {
     temperature: 0,
     responseMimeType: "application/json",
   };
 
-  // If Deep Thinking is requested, switch to 2.5 Flash with Thinking Config
+  // Si se solicita Deep Thinking (Deep Learning Analysis)
   if (useDeepThinking) {
+    // Usamos el modelo Flash con Thinking Config activado para razonamiento profundo
     modelId = "gemini-2.5-flash"; 
     config = {
       ...config,
-      // Budget for reasoning: 16k tokens allows substantial internal deliberation
-      thinkingConfig: { thinkingBudget: 16384 } 
+      thinkingConfig: { thinkingBudget: 16384 } // Alta capacidad de razonamiento
     };
   }
 
   config.responseSchema = {
     type: Type.OBJECT,
     properties: {
-      summary: { type: Type.STRING, description: "Resumen ejecutivo breve." },
+      summary: { type: Type.STRING, description: "Resumen ejecutivo del análisis." },
       criteriaResults: {
         type: Type.ARRAY,
         items: {
           type: Type.OBJECT,
           properties: {
-            id: { type: Type.INTEGER, description: "ID 1 to 10 matching the groups above." },
-            name: { type: Type.STRING, description: "Name of subgroup (e.g. 1.1 Metodología)" },
+            id: { type: Type.INTEGER, description: "ID 1 to 10 matching the 10 subcategories." },
+            name: { type: Type.STRING, description: "Nombre de la subcategoría (ej. 1.1 Metodología)" },
             status: { type: Type.STRING, enum: ["PASS", "WARNING", "FAIL"] },
-            observation: { type: Type.STRING, description: "Observación general." },
+            observation: { type: Type.STRING, description: "Observación general del criterio." },
             items: {
               type: Type.ARRAY,
               items: {
                 type: Type.OBJECT,
                 properties: {
-                  label: { type: Type.STRING, description: "Name of the 49 items" },
+                  label: { type: Type.STRING, description: "Nombre del ítem (1-49)" },
                   pass: { type: Type.BOOLEAN },
-                  details: { type: Type.STRING, description: "Evidence or reason" }
+                  details: { type: Type.STRING, description: "Justificación breve" }
                 },
                 required: ["label", "pass", "details"]
               }
@@ -243,7 +245,7 @@ export const auditContent = async (fileName: string, xmlContent: string, languag
       contents: {
         parts: [
           { text: promptText },
-          { text: `--- ANALISIS CONTEXT (XML + METADATA) ---\n${xmlContent.substring(0, 1500000)}\n--- END CONTENT ---` }
+          { text: `--- CONTENIDO XML EXELEARNING (MUESTRA) ---\n${xmlContent.substring(0, 500000)}\n--- FIN CONTENIDO ---` }
         ]
       },
       config: config
@@ -255,15 +257,13 @@ export const auditContent = async (fileName: string, xmlContent: string, languag
 
     const result = JSON.parse(response.text);
     
-    // Post-process: Calculate score strictly based on items found
+    // Calcular puntuación basada en ítems aprobados (0-49)
     let totalPassedItems = 0;
-    let totalItems = 0;
-
+    
     if (result.criteriaResults && Array.isArray(result.criteriaResults)) {
         result.criteriaResults.forEach((group: any) => {
             if (group.items && Array.isArray(group.items)) {
                 group.items.forEach((item: any) => {
-                    totalItems++;
                     if (item.pass === true) {
                         totalPassedItems++;
                     }
